@@ -364,10 +364,28 @@ select,input,button{font-family:inherit}
 .cf-trade{display:flex;align-items:center;gap:14px;border-radius:18px;border:1px solid #F0D5D7;background:#FDF6F6;padding:14px 16px;font:inherit;color:#13143A;cursor:pointer;width:100%}
 .cf-trade-i{flex:none;width:44px;height:44px;border-radius:12px;background:#B33038;color:#fff;display:inline-flex;align-items:center;justify-content:center}
 .cf-promo-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.cf-promo{position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;min-height:112px;padding:18px 0 18px 20px;border-radius:22px;border:0;font:inherit;cursor:pointer;text-align:left;transition:transform .4s var(--ease)}
+.cf-promo{position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;min-height:112px;padding:18px 20px;gap:14px;border-radius:22px;border:0;font:inherit;cursor:pointer;text-align:left;transition:transform .4s var(--ease)}
 .cf-promo:hover{transform:translateY(-4px)}
 .cf-promo-t{flex:1;display:flex;flex-direction:column;gap:5px;position:relative;z-index:1}.cf-promo-t b{font-family:'Inter Tight',sans-serif;font-size:18px;line-height:1.15;letter-spacing:-.02em}.cf-promo-t span{font-size:12.5px;opacity:.75}
-.cf-promo img{flex:none;width:96px;height:96px;object-fit:contain;margin-right:-6px;filter:drop-shadow(0 14px 16px rgba(0,0,0,.25));transition:transform .5s var(--ease)}.cf-promo:hover img{transform:scale(1.08) rotate(-3deg)}
+.cf-promo img{flex:none;width:88px;height:88px;object-fit:contain;border-radius:14px;filter:drop-shadow(0 14px 16px rgba(0,0,0,.25));transition:transform .5s var(--ease)}.cf-promo:hover img{transform:scale(1.08) rotate(-3deg)}
+.cf-ban-wrap{position:relative}
+.cf-ban-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border-radius:28px}
+.cf-ban-track::-webkit-scrollbar{display:none}
+.cf-ban{flex:0 0 100%;scroll-snap-align:start;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:32px;min-height:320px;padding:48px 72px;border-radius:28px;box-sizing:border-box}
+.cf-ban::before{content:'';position:absolute;right:-60px;top:50%;width:480px;height:480px;transform:translateY(-50%);border-radius:50%;background:rgba(255,255,255,.10);pointer-events:none}
+.cf-ban-t{max-width:560px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;position:relative;z-index:1}
+.cf-ban-k{font-size:12px;font-weight:700;letter-spacing:.14em;opacity:.75}
+.cf-ban h3{margin:0;font-family:'Inter Tight',sans-serif;font-size:clamp(28px,3.4vw,46px);font-weight:700;line-height:1.05;letter-spacing:-.03em}
+.cf-ban p{margin:0;font-size:16px;line-height:1.45;opacity:.8}
+.cf-ban-cta{margin-top:10px;height:48px;padding:0 24px;border-radius:999px;border:0;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:transform .3s var(--ease)}
+.cf-ban-cta:hover{transform:translateY(-2px)}
+.cf-ban img{flex:none;position:relative;z-index:1;width:min(34%,320px);height:250px;object-fit:contain;border-radius:18px;filter:drop-shadow(0 24px 30px rgba(0,0,0,.28))}
+.cf-ban-nav{position:absolute;top:50%;z-index:2;width:44px;height:44px;margin-top:-37px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#13143A;box-shadow:0 6px 18px rgba(0,0,0,.15);cursor:pointer;display:grid;place-items:center;font-size:22px;line-height:1}
+.cf-ban-nav[data-ban="-1"]{left:14px}.cf-ban-nav[data-ban="1"]{right:14px}
+.cf-ban-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.cf-ban-dot{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#C9CAD8;cursor:pointer;transition:width .3s,background .3s}
+.cf-ban-dot[aria-current="true"]{width:26px;background:#13143A}
+@media (max-width:720px){.cf-ban{flex-direction:column;align-items:flex-start;gap:8px;min-height:0;padding:24px 22px 30px}.cf-ban img{order:-1;align-self:flex-end;width:140px;height:140px}.cf-ban::before{width:300px;height:300px;top:0;right:-80px}.cf-ban-nav{display:none}}
 .cf-kick{font-size:12.5px;font-weight:600;letter-spacing:.14em;color:rgba(255,255,255,.7)}
 .cf-espace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;padding:56px;border-radius:32px;background:radial-gradient(120% 120% at 0% 0%,#2A2C6B 0%,#13143A 55%,#0F1035 100%);overflow:hidden}
 .cf-espace-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -1375,6 +1393,32 @@ select,input,button{font-family:inherit}
       </sc-for>
     </div>
   </div>
+
+  <!-- Promo banners -->
+  <section class="cf-sec" style="max-width: 1400px; margin: 0 auto; padding: 56px 32px 0">
+    <div class="cf-ban-wrap cf-rev" aria-roledescription="carrousel" aria-label="Offres">
+      <div class="cf-ban-track" id="cf-ban">
+        <sc-for list="{{banners}}" as="bn" hint-placeholder-count="4">
+          <article class="cf-ban" style="{{bn.style}}">
+            <div class="cf-ban-t">
+              <span class="cf-ban-k">{{bn.tag}}</span>
+              <h3>{{bn.h}}</h3>
+              <p>{{bn.s}}</p>
+              <button type="button" class="cf-ban-cta" style="{{bn.ctaStyle}}" onClick="{{bn.go}}">{{bn.cta}} →</button>
+            </div>
+            <img src="{{bn.img}}" alt="">
+          </article>
+        </sc-for>
+      </div>
+      <button type="button" class="cf-ban-nav" data-ban="-1" aria-label="Offre précédente">‹</button>
+      <button type="button" class="cf-ban-nav" data-ban="1" aria-label="Offre suivante">›</button>
+      <div class="cf-ban-dots">
+        <sc-for list="{{banners}}" as="bn" hint-placeholder-count="4">
+          <button type="button" class="cf-ban-dot" data-ban-i="{{bn.i}}" aria-label="{{bn.label}}"></button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
 
   <!-- Products: one carousel per category -->
   <section id="shop" class="cf-sec" style="max-width: 1400px; margin: 0 auto; padding: 96px 32px 0">
@@ -2567,6 +2611,12 @@ class Component extends DCLogic {
       { h: 'Vendez, payé immédiatement', s: 'Estimation gratuite en boutique', img: I.ip18pm, bg: '#B33038', fg: '#FFFFFF', go: function () { self.go('home', 'sell'); } },
       { h: 'Réparation express', s: 'Écran, batterie, trottinette', img: I.iporange, bg: '#EEF0F7', fg: '#13143A', go: function () { self.openRepair(''); } }
     ].map(function (x) { return { h: x.h, s: x.s, img: x.img, go: x.go, style: 'background: ' + x.bg + '; color: ' + x.fg }; });
+    var banners = [
+      { tag: 'OFFRE DU MOMENT', h: 'Jusqu’à -58 % sur l’Apple testé', s: 'iPhone, AirPods Max et MacBook vérifiés, garantie incluse.', cta: 'Voir les offres', img: I.apmax, bg: 'linear-gradient(120deg,#13143A 0%,#2B2D7C 100%)', fg: '#FFFFFF', cbg: '#FFFFFF', cfg: '#13143A', go: function () { self.openShop('phone', ''); } },
+      { tag: 'RACHAT IMMÉDIAT', h: 'Votre ancien téléphone vaut de l’argent', s: 'Estimation gratuite en boutique, payé en 10–15 minutes.', cta: 'Estimer mon appareil', img: I.ip18pm, bg: 'linear-gradient(120deg,#B33038 0%,#7A1C26 100%)', fg: '#FFFFFF', cbg: '#FFFFFF', cfg: '#B33038', go: function () { self.go('home', 'sell'); } },
+      { tag: 'ATELIER CASHFIVE', h: 'Écran cassé ? On s’en occupe.', s: 'Écran, batterie, composants — garantie 3 mois, sans frais cachés.', cta: 'Demander un devis', img: I.iporange, bg: 'linear-gradient(120deg,#EEF0F7 0%,#D9DCF0 100%)', fg: '#13143A', cbg: '#13143A', cfg: '#FFFFFF', go: function () { self.openRepair(''); } },
+      { tag: 'LUXE AUTHENTIFIÉ', h: 'Cartier, Louis Vuitton, Saint Laurent', s: 'Chaque pièce est vérifiée par nos experts avant la vente.', cta: 'Découvrir', img: I.ysl, bg: 'linear-gradient(120deg,#F6E9EA 0%,#EBD2D5 100%)', fg: '#13143A', cbg: '#13143A', cfg: '#FFFFFF', go: function () { self.openShop('bag', ''); } }
+    ].map(function (x, i) { return { tag: x.tag, h: x.h, s: x.s, cta: x.cta, img: x.img, go: x.go, i: i, label: 'Offre ' + (i + 1), style: 'background: ' + x.bg + '; color: ' + x.fg, ctaStyle: 'background: ' + x.cbg + '; color: ' + x.cfg }; });
     var posts = [
       { m: 'RÉPARATION · 3 MIN', h: 'Écran cassé : les bons gestes avant la réparation', p: 'Ce qu’il faut faire tout de suite, et pourquoi réparer vaut souvent mieux que changer.', img: I.iporange },
       { m: 'ACHAT · 4 MIN', h: 'Acheter un iPhone testé : ce qu’il faut vérifier', p: 'État, batterie, garantie : nos conseils pour bien choisir un appareil d’occasion.', img: I.iphone },
@@ -2629,7 +2679,7 @@ class Component extends DCLogic {
     var m1 = ['Apple', 'Samsung', 'Cartier', 'Louis Vuitton', 'Frederique Constant', 'Gucci', 'Saint Laurent', 'Tag Heuer', 'Celine', 'Nintendo'];
     return Object.assign({
       navTabs: navTabs, megaCols: megaCols, megaHead: megaHead, megaFeat: megaFeat, menuItems: menuItems, menuPrev: menuPrev, langPills: langPills,
-      accent: accent, t: t, rows: rows, bubbles: bubbles, promos: promos, posts: posts, megaTabs: megaTabs, mega: mega, stats: stats, conditions: conditions, faqs: faqs,
+      accent: accent, t: t, rows: rows, bubbles: bubbles, promos: promos, banners: banners, posts: posts, megaTabs: megaTabs, mega: mega, stats: stats, conditions: conditions, faqs: faqs,
       values: values, partners: partners, revA: revA, revB: revB, marquee: m1.concat(m1),
       langCode: langs[L], isFR: L === 'fr', isEN: L === 'en', isDE: L === 'de', isSQ: L === 'sq',
       flagStyle: 'display: inline-flex; width: 22px; height: 15px; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px rgba(19,20,58,.12)',
@@ -2770,5 +2820,35 @@ class Component extends DCLogic {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
 </script>
+<script>/* Promo banner carousel: arrows, dots, autoplay */
+(function () {
+  function track() { return document.getElementById('cf-ban'); }
+  function idx(t) { return Math.round(t.scrollLeft / (t.clientWidth + 16)); }
+  function goTo(i) {
+    var t = track(); if (!t) return;
+    var n = t.querySelectorAll('.cf-ban').length; if (!n) return;
+    i = (i + n) % n;
+    t.scrollTo({ left: i * (t.clientWidth + 16), behavior: 'smooth' });
+  }
+  function sync() {
+    var t = track(); if (!t) return;
+    var i = idx(t);
+    document.querySelectorAll('.cf-ban-dot').forEach(function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-ban],[data-ban-i]'); if (!b) return;
+    var t = track(); if (!t) return;
+    if (b.hasAttribute('data-ban-i')) goTo(Number(b.getAttribute('data-ban-i')));
+    else goTo(idx(t) + Number(b.getAttribute('data-ban')));
+  });
+  document.addEventListener('scroll', function (e) { if (e.target && e.target.id === 'cf-ban') sync(); }, true);
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setInterval(function () {
+    var t = track(); if (!t || reduce || document.hidden) return;
+    if (t.parentNode.matches(':hover') || t.parentNode.contains(document.activeElement)) return;
+    goTo(idx(t) + 1);
+  }, 6000);
+  setInterval(sync, 1000);
+})();</script>
 </body>
 </html>
